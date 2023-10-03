@@ -4,6 +4,8 @@
 - displays waste/garbage collection days
 - based on fixed cycle e.g., each x days
 
+See [MuddyRock's source repository](https://github.com/MuddyRock/Home-Assistant-Snippets/tree/main/OEPL) for full info.
+
 ## ePaper Tag
 _to be added_
 
