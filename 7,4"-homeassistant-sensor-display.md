@@ -17,7 +17,7 @@ It is not super aligned but it is sufficient for my view :)
 
 The Automation which is only running when somebody could be awake looks like this
 
-`alias: Wetterstation
+alias: Wetterstation
 description: ""
 trigger:
   - platform: time_pattern
@@ -181,5 +181,5 @@ action:
             {{ 'black' if is_state('input_boolean.briefkasten', 'on') else
             'white' }}
 mode: restart
-`
+
 I hope you like it :)
