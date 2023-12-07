@@ -13,4 +13,4 @@ And when data it not available, it will show this:
 
 Create a now automation, switch to yaml mode, and paste content
 
-https://github.com/cokeman0/OpenEpaperElectricPriceTag/tree/main
+[OpenEpaperElectricPriceTag](https://github.com/cokeman0/OpenEpaperElectricPriceTag/tree/main)
