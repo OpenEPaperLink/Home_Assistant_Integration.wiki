@@ -7,5 +7,6 @@ See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
 - [[2.9" NAS Dashboard]]
 - [[1.54" Soil Sensor w  trending data]]
 - [[Electrice price graf]]
+- [[Bar Graphs that trend over time]]
 
 Please share your own by adding them to the wiki! :)
