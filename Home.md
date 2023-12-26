@@ -9,5 +9,6 @@ See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
 - [[Electrice price graf]]
 - [[Bar Graphs that trend over time]]
 - [[Christmas Countdown]]
+- [[Calendar Countdown]]
 
 Please share your own by adding them to the wiki! :)
