@@ -10,5 +10,6 @@ See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
 - [[Bar Graphs that trend over time]]
 - [[Christmas Countdown]]
 - [[Calendar Countdown]]
+- [[API Ninja Tags]]
 
 Please share your own by adding them to the wiki! :)
