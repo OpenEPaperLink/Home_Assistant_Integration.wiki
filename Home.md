@@ -11,5 +11,6 @@ See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
 - [[Christmas Countdown]]
 - [[Calendar Countdown]]
 - [[API Ninja Tags]]
+- [[Nordpool Charts With AppDaemon]]
 
 Please share your own by adding them to the wiki! :)
