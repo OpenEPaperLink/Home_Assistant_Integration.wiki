@@ -1,0 +1,1 @@
+https://github.com/MrGlad8/OpenEPaperLink-HA-Skolmat
