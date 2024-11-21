@@ -14,5 +14,6 @@ See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
 - [[Nordpool Charts With AppDaemon]]
 - [[Pollen]]
 - [[2.9'' Display ‐ Skolmat]]
+- [[MVV Departure Display]]
 
 Please share your own by adding them to the wiki! :)
