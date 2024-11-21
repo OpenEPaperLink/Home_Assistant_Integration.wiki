@@ -29,7 +29,7 @@ Before using this automation, you need to replace the following placeholders in 
 ### Automation Code
 
 ```yaml
-alias: New MVV
+alias: MVV Departure Display
 description: MVV departure board display
 triggers:
   - minutes: /5
