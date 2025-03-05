@@ -10,6 +10,7 @@ See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
 - [[Bar Graphs that trend over time]]
 - [[Christmas Countdown]]
 - [[Calendar Countdown]]
+- [[Calendar]]
 - [[API Ninja Tags]]
 - [[Nordpool Charts With AppDaemon]]
 - [[Pollen]]
