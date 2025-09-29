@@ -1,7 +1,7 @@
-There where some changes with the update of the integration.
+There were some changes with the update of the integration.
 My examples is running every 8 hours and generating a picture. You have to replace the sensors for your waste.
 
-```
+```yaml
 alias: EPaper-Müll
 description: ""
 triggers:
