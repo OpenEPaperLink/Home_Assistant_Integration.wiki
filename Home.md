@@ -24,7 +24,7 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 
 **Smart Home**
 
-- [[Waste Collection]]
+- [[Waste Collection 2025]]
 - [[1.54" Soil Sensor w  trending data]]
 - [[2.9" NAS Dashboard]]
 
@@ -36,5 +36,11 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 
 - [[API Ninja Tags]]
 - [[2.9'' Display ‐ Skolmat]]
+
+---
+Here is a HA dashboard that automatically displays the content of all connected Tags:
+[[Tag HA Dashboard]]
+
+---
 
 Please share your own by adding them to the wiki! :)
