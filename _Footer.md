@@ -2,8 +2,8 @@
 
 ## 🤝 Contributing to the Wiki
 
-**Add Your Template:**
-- Click "New Page" to create your template
+**Add Your Own Automation/Blueprint:**
+- Click "New Page" to create your wiki page
 - Include screenshots and clear setup instructions
 - Test your automation before sharing
 
