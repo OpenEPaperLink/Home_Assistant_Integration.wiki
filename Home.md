@@ -3,6 +3,7 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 **Weather**
 
 - [[1.54", 2.9" and 4.2" Weather display|1.54", 2.9" and 4.2" Weather display using met.no, Moon phase, Gotham Round font]]
+- [[Pollen]]
 
 **Energy**
 
@@ -21,14 +22,11 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 - [[7.4" homeassistant sensor display|7,4" homeassistant sensor display]]
 - [[Bar Graphs that trend over time]]
 
-
 **Smart Home**
 
 - [[Waste Collection]]
 - [[1.54" Soil Sensor w  trending data]]
-
 - [[2.9" NAS Dashboard]]
-- [[Pollen]]
 
 **Transportation**
 
