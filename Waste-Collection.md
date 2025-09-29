@@ -10,7 +10,7 @@ See [MuddyRock's source repository](https://github.com/MuddyRock/Home-Assistant-
 _to be added_
 
 ## Configuration
-```
+```yaml
 alias: Update ESL Bins
 description: Update the E Paper Display with data from the garbage collection
 trigger:
