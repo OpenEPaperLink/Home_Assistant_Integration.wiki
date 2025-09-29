@@ -7,6 +7,7 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 **Energy**
 
 - [[Electricity price and usage costs|Electricity price and usage costs]]
+- [[Nordpool Charts With AppDaemon]]
 
 **Calendar & Time**
 
@@ -18,7 +19,7 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 
 - [[7.4" homeassistant sensor display|7,4" homeassistant sensor display]]
 - [[Bar Graphs that trend over time]]
-- [[Nordpool Charts With AppDaemon]]
+
 
 **Smart Home**
 
