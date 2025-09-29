@@ -1,5 +1,5 @@
 There were some changes with the update of the integration.
-My examples is running every 8 hours and generating a picture. You have to replace the sensors for your waste.
+My example is running every 8 hours and generating a picture. You have to replace the sensors with your own waste entities.
 
 ```yaml
 alias: EPaper-Müll
