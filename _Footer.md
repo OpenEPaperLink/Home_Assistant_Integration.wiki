@@ -24,7 +24,7 @@
 
 ## 📋 Quick Reference
 
-**Display Sizes:** 1.54" (200×200) • 2.6" (296×152) • 2.9" (296×128) • 4.2" (400×300) • 7.4" (640×384)
+**Display Sizes:** 1.54" (152x152) • 2.6" (296×152) • 2.9" (296×128)
 
 ---
 *This wiki is maintained by the OpenEpaperLink community. Content is available under open source licenses.*
