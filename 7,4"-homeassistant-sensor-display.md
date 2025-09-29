@@ -16,7 +16,7 @@ It is not super aligned but it is sufficient for my view :)
 ![74](https://github.com/jonasniesner/open_epaper_link_homeassistant/assets/10862262/93784d9e-d3e8-4056-be39-7e6dabf7881a)
 
 The Automation which is only running when somebody could be awake looks like this
-~~~
+```yaml
 alias: Wetterstation
 description: ""
 trigger:
@@ -181,5 +181,5 @@ action:
             {{ 'black' if is_state('input_boolean.briefkasten', 'on') else
             'white' }}
 mode: restart
-~~~
+```
 I hope you like it :)
