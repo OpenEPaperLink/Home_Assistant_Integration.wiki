@@ -11,7 +11,8 @@ This shows price, cost and electricity usage:
 - A sensor that contains electricity usage so far this month
 
 ### Automation:
-```description: ""
+```yaml
+description: ""
 trigger:
   - platform: time_pattern
     minutes: "1"
