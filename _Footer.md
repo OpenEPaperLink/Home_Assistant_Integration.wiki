@@ -15,7 +15,6 @@
 ## 🔗 Community & Support
 
 **Get Help:**
-- [[Troubleshooting]] - Common issues and solutions
 - [Discord Community](https://discord.gg/fekcBc5RN5) - #home_assistant channel
 - [GitHub Issues](https://github.com/OpenEPaperLink/Home_Assistant_Integration/issues) - Bug reports and feature requests
 
