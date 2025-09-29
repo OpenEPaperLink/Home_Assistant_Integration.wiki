@@ -1,20 +1,40 @@
 Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLink:
 
+**Weather**
+
 - [[1.54", 2.9" and 4.2" Weather display|1.54", 2.9" and 4.2" Weather display using met.no, Moon phase, Gotham Round font]]
-- [[Waste Collection|Waste Collection]]
+
+**Energy**
+
 - [[Electricity price and usage costs|Electricity price and usage costs]]
-- [[7.4" homeassistant sensor display|7,4" homeassistant sensor display]]
-- [[2.9" NAS Dashboard]]
-- [[1.54" Soil Sensor w  trending data]]
-- [[Electrice price graph]]
-- [[Bar Graphs that trend over time]]
+
+**Calendar & Time**
+
 - [[Christmas Countdown]]
 - [[Calendar Countdown]]
 - [[Calendar]]
-- [[API Ninja Tags]]
+
+**Data Visualization**
+
+- [[7.4" homeassistant sensor display|7,4" homeassistant sensor display]]
+- [[Bar Graphs that trend over time]]
 - [[Nordpool Charts With AppDaemon]]
+
+**Smart Home**
+
+- [[Waste Collection]]
+- [[1.54" Soil Sensor w  trending data]]
+- [[Electrice price graph]]
+- [[2.9" NAS Dashboard]]
 - [[Pollen]]
-- [[2.9'' Display ‐ Skolmat]]
+
+**Transportation**
+
 - [[MVV Departure Display]]
+
+**Other**
+
+- [[API Ninja Tags]]
+- [[2.9'' Display ‐ Skolmat]]
 
 Please share your own by adding them to the wiki! :)
