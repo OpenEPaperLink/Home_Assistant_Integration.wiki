@@ -5,7 +5,7 @@ Other variables like the "ystart", "xstart", "width", "separation" and so forth 
 ![](https://github.com/Fauropitotto/hello-world/blob/3e597bcb9a0e26de756b79354d1927125b8be8ef/20231207_220033.jpg)
 
 Time trace automation updates
-~~~
+```yaml
 alias: Time linked update
 description: |
   Every 3 hours, Update tracker, Write image
@@ -62,10 +62,10 @@ action:
       value: "{{ states('sensor.graphvalue0') | int }}"
     target:
       entity_id: input_number.graphvalue1
-~~~
+```
 
 Line Graph - Done by setting (input_number.graph002dotsize) to the size of the dot you wish to see. 
-~~~
+```yaml
 #LineGraph 10Pips  
     - type: text
       value: "Line Graph"
@@ -211,10 +211,10 @@ Line Graph - Done by setting (input_number.graph002dotsize) to the size of the d
       size: 8
       color: black 
       anchor: mm
-~~~
+```
 
 Bar Graph
-~~~
+```yaml
 #BarGraph 10Bars  
     - type: text
       value: "Bar Graph"
@@ -359,10 +359,10 @@ Bar Graph
       size: 8
       color: black 
       anchor: mm  	 
-~~~
+```
 
 Widebar Graph - Done by setting the width of the bar (input_number.graph003width) equivalent to the (input_number.graph003separation)
-~~~
+```yaml
 
 #WideBarGraph 10Bars  
     - type: text
@@ -508,10 +508,10 @@ Widebar Graph - Done by setting the width of the bar (input_number.graph003width
       size: 8
       color: black 
       anchor: mm  	 
-~~~
+```
 
 Full TestBed
-~~~
+```yaml
 #CurrentGraphBuild
 service: open_epaper_link.drawcustom
 target:
@@ -993,4 +993,4 @@ data:
       size: 8
       color: black 
       anchor: mm  	 
-~~~
+```
