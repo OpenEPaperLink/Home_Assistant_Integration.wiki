@@ -1,4 +1,4 @@
-See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
+Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLink:
 
 - [[1.54", 2.9" and 4.2" Weather display|1.54", 2.9" and 4.2" Weather display using met.no, Moon phase, Gotham Round font]]
 - [[Waste Collection|Waste Collection]]
