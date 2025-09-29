@@ -6,7 +6,7 @@ See a few templates/blueprints to use with HomeAssistant and OpenEPaperLink:
 - [[7.4" homeassistant sensor display|7,4" homeassistant sensor display]]
 - [[2.9" NAS Dashboard]]
 - [[1.54" Soil Sensor w  trending data]]
-- [[Electrice price graf]]
+- [[Electrice price graph]]
 - [[Bar Graphs that trend over time]]
 - [[Christmas Countdown]]
 - [[Calendar Countdown]]
