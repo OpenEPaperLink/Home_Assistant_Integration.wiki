@@ -8,6 +8,7 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 
 - [[Electricity price and usage costs|Electricity price and usage costs]]
 - [[Nordpool Charts With AppDaemon]]
+- [[Electrice price graph]]
 
 **Calendar & Time**
 
@@ -25,7 +26,7 @@ Here are a few automations/blueprints to use with HomeAssistant and OpenEPaperLi
 
 - [[Waste Collection]]
 - [[1.54" Soil Sensor w  trending data]]
-- [[Electrice price graph]]
+
 - [[2.9" NAS Dashboard]]
 - [[Pollen]]
 
