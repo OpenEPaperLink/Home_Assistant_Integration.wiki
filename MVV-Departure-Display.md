@@ -28,21 +28,26 @@ Before using this automation, you need to replace the following placeholders in 
 
 ### Automation Code
 
-```yaml
+```yaml annotate
+#
 alias: MVV Departure Display
 description: MVV departure board display
 triggers:
+  # Trigger every 5 minutes to update departure times
   - minutes: /5
     trigger: time_pattern
 conditions:
+  # Only run when person is at home
   - condition: zone
     entity_id: <YOUR_PERSON_ENTITY>
     zone: <YOUR_HOME_ZONE>
 actions:
     data:
+      # Set white background
       background: white
       rotate: 0
       payload:
+        # Station name header centered at top
         - type: text
           value: "{{ station_name }}"
           x: 148
@@ -50,12 +55,14 @@ actions:
           align: center
           anchor: mm
           size: 20
+        # Horizontal line separator under header
         - type: line
           x_start: 0
           x_end: 296
           y_start: 25
           fill: black
           width: 1
+        # Colored rectangles for line numbers (left column)
         - type: rectangle_pattern
           x_start: 5
           y_start: 28
@@ -67,7 +74,9 @@ actions:
           outline: accent
           width: 1
           x_repeat: 1
+          # Create one rectangle per departure
           y_repeat: "{{ departures|length }}"
+        # Line numbers in white text on colored backgrounds
         - type: multiline
           delimiter: ;
           x: 23
@@ -82,6 +91,7 @@ actions:
               {{- departure.line -}}
               {%- if not loop.last %};{% endif -%}
             {% endfor %}
+        # Destination names (middle column), truncated to 16 chars
         - type: multiline
           delimiter: ;
           x: 45
@@ -95,6 +105,7 @@ actions:
               {{- departure.destination[:16] -}}
               {%- if not loop.last %};{% endif -%}
             {% endfor %}
+        # Departure times (right column)
         - type: multiline
           delimiter: ;
           x: 238
@@ -108,11 +119,15 @@ actions:
               {{- departure.realtime_departure }}
               {%- if not loop.last %};{% endif -%}
             {% endfor %}
+    # Send to OpenEPaperLink display
     action: open_epaper_link.drawcustom
 variables:
+  # Extract departure data from MVV sensor
   departures: "{{ state_attr('<YOUR_STATION_SENSOR>', 'departures') }}"
+  # Clean up station name for display
   station_name: >-
     {{ state_attr('<YOUR_STATION_SENSOR>',
     'friendly_name').replace(' All Departures', '') }}
+# Prevent multiple instances running simultaneously
 mode: single
 ```
