@@ -29,7 +29,7 @@ Here are community-contributed automations/blueprints to use with HomeAssistant 
 
 ## 🏠 Smart Home
 
-- [[Waste Collection|Waste Collection 2025]] ![2.9"](https://img.shields.io/badge/2.9%22-296x128-blue?style=flat-square) - Garbage collection schedule display
+- [[Waste Collection|Waste Collection Blueprint]] ![2.9"](https://img.shields.io/badge/2.9%22-296x128-blue?style=flat-square) - Garbage collection schedule display
 - [[Soil Sensor w  trending data|1.54" Soil Sensor w  trending data]] ![1.54"](https://img.shields.io/badge/1.54%22-152x152-blue?style=flat-square) - Plant monitoring with trending data
 - [[NAS Dashboard|2.9" NAS Dashboard]] ![2.9"](https://img.shields.io/badge/2.9%22-296x128-blue?style=flat-square) - Synology NAS system monitoring
 
