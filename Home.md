@@ -41,6 +41,7 @@ Here are community-contributed automations/blueprints to use with HomeAssistant 
 
 - [[API Ninja Tags]] ![2.9"](https://img.shields.io/badge/2.9%22-296x128-blue?style=flat-square) - Chuck Norris quotes, dad jokes, and trivia questions
 - [[Skolmat|2.9'' Display ‐ Skolmat]] ![2.9"](https://img.shields.io/badge/2.9%22-296x128-blue?style=flat-square) - Daily school meal information
+- [[Minecraft Server Dashboard]] ![2.6"](https://img.shields.io/badge/2.6%22-296x152-blue?style=flat-square) - Dashboard that displays infos like online players of a minecraft server
 
 ---
 
