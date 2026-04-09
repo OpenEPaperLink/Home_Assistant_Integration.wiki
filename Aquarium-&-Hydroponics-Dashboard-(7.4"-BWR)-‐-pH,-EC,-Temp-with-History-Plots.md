@@ -12,6 +12,16 @@ This layout is specifically designed for **7.4" BWR (Black/White/Red) E-Paper Di
 
 ---
 
+### 🚀 Easy Installation: Blueprint (Recommended)
+
+The easiest way to use this dashboard is by importing the Blueprint. It provides a clean UI in Home Assistant where you can simply select your E-Paper display, your sensors, customize your red/black warning thresholds, and even choose between a dot (.) or a comma (,) as the decimal separator!
+
+[![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgist.github.com%2Fz9m%2F2132afc6926c3443bc13a3479f751321)
+
+*Fallback Gist URL:* `https://gist.github.com/z9m/2132afc6926c3443bc13a3479f751321`
+
+---
+
 ### 🔄 Update Interval & Smart Refresh Mode
 
 Updating a large 7.4" display takes some energy. To ensure your batteries (e.g., 6x CR2450) last for a very long time, this automation uses a **30-minute update interval** (`minutes: "/30"`). This is usually fast enough for water parameters.
@@ -21,27 +31,21 @@ OpenEPaperLink offers several `update_mode` options:
 * `full`: Best quality (~2s), flashes the screen black/white/red to prevent ghosting.
 * `fast`: Moderate quality (~1s), quick update.
 * `partial`: Fastest (~0.3s), no flashing, very battery efficient, but causes "ghosting" (shadows of old numbers) over time.
-* `partial2`: Alternative partial mode.
 
 **The "Anti-Ghosting" Trick:**
-To get the best of both worlds, this automation uses a clever Jinja2 template for the `update_mode`. 
-It uses the battery-saving `partial` refresh throughout the day so you don't get annoyed by constant screen flashing. However, **exactly at 3:00 AM in the night**, it performs a `full` refresh to "wash" the screen and remove all ghosting artifacts from the previous day.
-
-```yaml
-update_mode: >
-  {{ 'full' if now().hour == 3 and now().minute == 0 else 'partial' }}
-```
+To get the best of both worlds, this automation uses a clever Jinja2 template. It uses the battery-saving `partial` refresh throughout the day so you don't get annoyed by constant screen flashing. However, **exactly at 3:00 AM in the night**, it performs a `full` refresh to "wash" the screen and remove all ghosting artifacts from the previous day.
 
 ---
 
-### 📋 Home Assistant Automation Code
+### 🛠️ Manual Installation (YAML Code)
+
+If you prefer not to use the Blueprint, you can manually create an automation using the YAML code below.
+
+#### 🇬🇧 English Version
+*Uses English labels and dot (.) as decimal separator.*
 
 **How to use:**
-1. Create a new blank automation in Home Assistant.
-2. Switch to **Edit in YAML** mode.
-3. Paste the code below.
-4. ⚠️ **Important:** Replace `YOUR_E_PAPER_DEVICE_ID_HERE` with your actual device ID.
-5. ⚠️ **Important:** Replace `sensor.YOUR_PH_SENSOR`, `sensor.YOUR_EC_SENSOR`, and `sensor.YOUR_TEMPERATURE_SENSOR` with your own entities. You can also adjust the `if / else` thresholds for the red/black color logic to fit your specific needs!
+Create a new blank automation in Home Assistant, switch to **Edit in YAML** mode, paste the code below, and replace the placeholders (`YOUR_E_PAPER_DEVICE_ID_HERE` and `sensor.YOUR_...`) with your actual entities.
 
 ```yaml
 alias: "E-Paper: Aquarium / Hydroponics Dashboard"
@@ -246,12 +250,12 @@ action:
                 {% if 15 <= t <= 31 %} black
                 {% else %} red {% endif %}
 ```
----
 
-## 🇩🇪 Deutsche Version (German)
+#### 🇩🇪 Deutsche Version (German)
 *Nutzt deutsche Beschriftungen und das Komma (,) als Dezimaltrennzeichen.*
 
-**Anleitung:** Erstelle eine neue Automatisierung in Home Assistant, wechsle oben rechts auf **Als YAML bearbeiten**, füge den Code ein und ersetze die Platzhalter (`DEINE_E_PAPER_GERAETE_ID_HIER` und `sensor.DEIN_...`) durch deine eigenen Entitäten.
+**Anleitung:**
+Erstelle eine neue Automatisierung in Home Assistant, wechsle oben rechts auf **Als YAML bearbeiten**, füge den Code ein und ersetze die Platzhalter (`DEINE_E_PAPER_GERAETE_ID_HIER` und `sensor.DEIN_...`) durch deine eigenen Entitäten.
 
 ```yaml
 alias: "E-Paper: Aquaristik / Hydroponik Dashboard"
