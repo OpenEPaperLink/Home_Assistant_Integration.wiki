@@ -1,4 +1,4 @@
-# Aquarium & Hydroponics Dashboard (7.4" BWR)
+# Aquarium, Pool & Hydroponics Dashboard (7.4" BWR)
 
 ![PXL_20260409_062505638](https://github.com/user-attachments/assets/c12ff6c6-ff1b-43fc-952d-26979e1fd168)
 
@@ -10,7 +10,7 @@ This layout is specifically designed for **7.4" BWR (Black/White/Red) E-Paper Di
 * **Dynamic Colors**: Values and graphs are drawn in `black` when within a healthy range, but automatically switch to `red` to alert you if they drop or spike out of bounds.
 * **Auto Dark Mode**: Switch between a white and a black background. All lines and text elements will automatically invert their colors to stay visible!
 * **Advanced Settings**: Easily configure Screen Rotation (0°/180°), Time-to-Live (TTL), and Dithering.
-* **Smart Refresh Strategy**: Maximizes battery life and prevents screen ghosting (see below).
+* **Reliable Screen Updates**: Uses clean Full-Refreshes to perfectly drive the 3-color (BWR) particles on the large 7.4" screen without any ghosting artifacts.
 
 ---
 
@@ -26,23 +26,13 @@ Furthermore, the Blueprint allows you to toggle **Dark Mode**, set the **Display
 
 ---
 
-### 🔄 Update Interval & Smart Refresh Mode
+### 🔄 Update Interval & Screen Refresh Modes
 
-Updating a large 7.4" display takes some energy. To ensure your batteries (e.g., 6x CR2450) last for a very long time, this automation uses a **30-minute update interval** (`minutes: "/30"`). This is usually fast enough for water parameters.
+Updating a large 7.4" 3-color display requires a **Full Refresh** to properly move the heavy red pigments and prevent ghosting (the Chroma74 firmware actually enforces this automatically). To ensure your batteries (6x CR2450) last for a very long time, this automation defaults to a **30-minute update interval** (`minutes: "/30"`).
 
-**Understanding Refresh Modes:**
-OpenEPaperLink uses numeric `refresh_type` options:
-* `"0"` (Full): Best quality (~2s), flashes the screen black/white/red to prevent ghosting.
-* `"1"` (Fast): Moderate quality (~1s), quick update.
-* `"2"` (Partial): Fastest (~0.3s), no flashing, very battery efficient, but causes "ghosting" (shadows of old numbers) over time.
-* `"3"` (Partial2): Alternative partial mode.
-
-**The "Anti-Ghosting" Trick:**
-To get the best of both worlds, the Blueprint uses a clever inline Jinja2 template. It uses the battery-saving partial refresh (`"2"`) throughout the day so you don't get annoyed by constant screen flashing. However, **exactly at 3:00 AM in the night**, it performs a full refresh (`"0"`) to "wash" the screen and remove all ghosting artifacts from the previous day.
-
-```yaml
-refresh_type: "{{ '0' if now().hour == 3 and now().minute == 0 else '2' }}"
-```
+**Using Black/White (BW) or compatible displays?**
+If you are adapting this Blueprint for a standard BW panel or a display that supports partial updates, you can fully utilize the built-in **Smart Refresh** modes! 
+These modes use battery-saving, flash-free `partial` updates throughout the day. To prevent the inevitable e-paper ghosting, the Blueprint automatically triggers a single `full` refresh exactly at **3:00 AM** in the night to "wash" the screen clean.
 
 ---
 
@@ -261,6 +251,14 @@ action:
 
 #### 🇩🇪 Deutsche Version (German)
 *Nutzt deutsche Beschriftungen und das Komma (,) als Dezimaltrennzeichen.*
+
+### 🔄 Update-Intervall & Refresh-Modi
+
+Ein großes 7.4" 3-Farben-Display benötigt physikalisch einen **Full Refresh**, um die schweren roten Pigmente sauber zu bewegen (die Firmware des Chroma74 erzwingt dies automatisch). Um die Batterien (6x CR2450) zu schonen, nutzt diese Blaupause standardmäßig ein Intervall von **30 Minuten**.
+
+**Nutzt du ein Schwarz/Weiß (BW) Display?**
+Falls du diese Blueprint für ein BW-Display nutzt, das Partial-Updates unterstützt, kannst du die integrierten **Smart Refresh** Modi nutzen! 
+Diese updaten das Display tagsüber blitzschnell und batterieschonend im `partial` Modus (ohne Flackern). Um das typische E-Paper-Ghosting zu verhindern, erzwingt die Automatisierung dann exakt nachts um **03:00 Uhr** einen einzigen `full` Refresh, um das Display wieder komplett "reinzuwaschen".
 
 **Anleitung:**
 Erstelle eine neue Automatisierung in Home Assistant, wechsle oben rechts auf **Als YAML bearbeiten**, füge den Code ein und ersetze die Platzhalter (`DEINE_E_PAPER_GERAETE_ID_HIER` und `sensor.DEIN_...`) durch deine eigenen Entitäten.
