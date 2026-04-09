@@ -1,0 +1,458 @@
+# Aquarium & Hydroponics Dashboard (7.4" BWR)
+
+![PXL_20260409_062505638](https://github.com/user-attachments/assets/c12ff6c6-ff1b-43fc-952d-26979e1fd168)
+
+This layout is specifically designed for **7.4" BWR (Black/White/Red) E-Paper Displays** (Resolution: 640x384). It acts as a comprehensive dashboard for monitoring water parameters like **pH**, **EC (Electrical Conductivity)**, and **Water Temperature**, making it perfect for aquariums, hydroponic setups, or pools.
+
+### ✨ Features
+* **Symmetrical 3-Grid Layout**: Clean separation of all three values.
+* **24h History Plots**: Native ATC-Plots including X/Y-axis labels and automated scaling.
+* **Dynamic Colors**: Values and graphs are drawn in `black` when within a healthy range, but automatically switch to `red` to alert you if they drop or spike out of bounds.
+* **Smart Refresh Strategy**: Maximizes battery life and prevents screen ghosting (see below).
+
+---
+
+### 🔄 Update Interval & Smart Refresh Mode
+
+Updating a large 7.4" display takes some energy. To ensure your batteries (e.g., 6x CR2450) last for a very long time, this automation uses a **30-minute update interval** (`minutes: "/30"`). This is usually fast enough for water parameters.
+
+**Understanding Refresh Modes:**
+OpenEPaperLink offers several `update_mode` options:
+* `full`: Best quality (~2s), flashes the screen black/white/red to prevent ghosting.
+* `fast`: Moderate quality (~1s), quick update.
+* `partial`: Fastest (~0.3s), no flashing, very battery efficient, but causes "ghosting" (shadows of old numbers) over time.
+* `partial2`: Alternative partial mode.
+
+**The "Anti-Ghosting" Trick:**
+To get the best of both worlds, this automation uses a clever Jinja2 template for the `update_mode`. 
+It uses the battery-saving `partial` refresh throughout the day so you don't get annoyed by constant screen flashing. However, **exactly at 3:00 AM in the night**, it performs a `full` refresh to "wash" the screen and remove all ghosting artifacts from the previous day.
+
+```yaml
+update_mode: >
+  {{ 'full' if now().hour == 3 and now().minute == 0 else 'partial' }}
+```
+
+---
+
+### 📋 Home Assistant Automation Code
+
+**How to use:**
+1. Create a new blank automation in Home Assistant.
+2. Switch to **Edit in YAML** mode.
+3. Paste the code below.
+4. ⚠️ **Important:** Replace `YOUR_E_PAPER_DEVICE_ID_HERE` with your actual device ID.
+5. ⚠️ **Important:** Replace `sensor.YOUR_PH_SENSOR`, `sensor.YOUR_EC_SENSOR`, and `sensor.YOUR_TEMPERATURE_SENSOR` with your own entities. You can also adjust the `if / else` thresholds for the red/black color logic to fit your specific needs!
+
+```yaml
+alias: "E-Paper: Aquarium / Hydroponics Dashboard"
+description: "Updates every 30 mins (Partial). Does 1x Full Refresh at 3:00 AM to prevent ghosting."
+mode: restart
+
+trigger:
+  - platform: time_pattern
+    minutes: "/30"
+
+action:
+  - action: open_epaper_link.drawcustom
+    target:
+      device_id: YOUR_E_PAPER_DEVICE_ID_HERE
+    data:
+      background: white
+      rotate: 0
+      dither: 0
+      ttl: 60
+      dry-run: false
+      
+      # Smart Refresh: Full at 03:00 AM, Partial otherwise
+      update_mode: >
+        {{ 'full' if now().hour == 3 and now().minute == 0 else 'partial' }}
+      
+      payload:
+        # === OPTICAL DIVIDER LINES ===
+        - type: line
+          x_start: 0
+          y_start: 192
+          x_end: 640
+          y_end: 192
+          width: 2
+          color: black
+        - type: line
+          x_start: 320
+          y_start: 0
+          x_end: 320
+          y_end: 192
+          width: 2
+          color: black
+
+        # ==========================================
+        # === 1. pH VALUE (TOP LEFT) ===
+        # ==========================================
+        - type: text
+          value: "pH Value"
+          font: "ppb.ttf"
+          x: 160
+          y: 10
+          anchor: mt
+          size: 25
+          color: black
+          
+        - type: text
+          value: "{{ '%.2f' | format(states('sensor.YOUR_PH_SENSOR')|float(0)) }}"
+          font: "ppb.ttf"
+          x: 160
+          y: 75
+          anchor: mm
+          size: 65
+          # Color Logic pH: Black if in normal range (5.2 to 6.8), else Red
+          color: >
+            {% set ph = states('sensor.YOUR_PH_SENSOR') | float(0) %}
+            {% if 5.2 <= ph <= 6.8 %} black
+            {% else %} red {% endif %}
+            
+        - type: plot
+          x_start: 40           
+          y_start: 120
+          x_end: 280            
+          y_end: 175            
+          duration: 86400
+          font: "ppb.ttf"
+          ylegend:
+            width: 35           
+            size: 11            
+            color: black
+          yaxis:
+            tick_every: 2
+            color: grey         
+          xlegend:
+            width: 20
+            size: 10
+            color: black
+          xaxis:
+            tick_every: 4
+            color: grey
+          data:
+            - entity: sensor.YOUR_PH_SENSOR
+              width: 2
+              color: >
+                {% set ph = states('sensor.YOUR_PH_SENSOR') | float(0) %}
+                {% if 5.2 <= ph <= 6.8 %} black
+                {% else %} red {% endif %}
+
+        # ==========================================
+        # === 2. EC VALUE (TOP RIGHT) ===
+        # ==========================================
+        - type: text
+          value: "EC Value"
+          font: "ppb.ttf"
+          x: 480
+          y: 10
+          anchor: mt
+          size: 25
+          color: black
+          
+        - type: text
+          value: "{{ '%.2f' | format(states('sensor.YOUR_EC_SENSOR')|float(0)) }}"
+          font: "ppb.ttf"
+          x: 480
+          y: 75
+          anchor: mm
+          size: 65
+          # Color Logic EC: Black if in normal range (0.4 to 2.2), else Red
+          color: >
+            {% set ec = states('sensor.YOUR_EC_SENSOR') | float(0) %}
+            {% if 0.4 <= ec <= 2.2 %} black
+            {% else %} red {% endif %}
+            
+        - type: plot
+          x_start: 360          
+          y_start: 120
+          x_end: 600            
+          y_end: 175
+          duration: 86400
+          font: "ppb.ttf"
+          ylegend:
+            width: 35
+            size: 11
+            color: black
+          yaxis:
+            tick_every: 0.5
+            color: grey
+          xlegend:
+            width: 20
+            size: 10
+            color: black
+          xaxis:
+            tick_every: 4
+            color: grey
+          data:
+            - entity: sensor.YOUR_EC_SENSOR
+              width: 2
+              color: >
+                {% set ec = states('sensor.YOUR_EC_SENSOR') | float(0) %}
+                {% if 0.4 <= ec <= 2.2 %} black
+                {% else %} red {% endif %}
+
+        # ==========================================
+        # === 3. TEMPERATURE (BOTTOM) ===
+        # ==========================================
+        - type: text
+          value: "Water Temperature"
+          font: "ppb.ttf"
+          x: 320
+          y: 205
+          anchor: mt
+          size: 25
+          color: black
+          
+        - type: text
+          value: "{{ '%.1f' | format(states('sensor.YOUR_TEMPERATURE_SENSOR')|float(0)) }} °C"
+          font: "ppb.ttf"
+          x: 320
+          y: 260
+          anchor: mm
+          size: 50
+          # Color Logic Temperature: Black if in normal range (15 to 31), else Red
+          color: >
+            {% set t = states('sensor.YOUR_TEMPERATURE_SENSOR') | float(0) %}
+            {% if 15 <= t <= 31 %} black
+            {% else %} red {% endif %}
+            
+        - type: plot
+          x_start: 45           
+          y_start: 295          
+          x_end: 595
+          y_end: 365            
+          duration: 86400
+          font: "ppb.ttf"
+          ylegend:
+            width: 40
+            size: 12            
+            color: black
+          yaxis:
+            tick_every: 3
+            color: grey
+          xlegend:
+            width: 25
+            size: 12
+            color: black
+          xaxis:
+            tick_every: 4
+            color: grey
+          data:
+            - entity: sensor.YOUR_TEMPERATURE_SENSOR
+              width: 3
+              color: >
+                {% set t = states('sensor.YOUR_TEMPERATURE_SENSOR') | float(0) %}
+                {% if 15 <= t <= 31 %} black
+                {% else %} red {% endif %}
+```
+---
+
+## 🇩🇪 Deutsche Version (German)
+*Nutzt deutsche Beschriftungen und das Komma (,) als Dezimaltrennzeichen.*
+
+**Anleitung:** Erstelle eine neue Automatisierung in Home Assistant, wechsle oben rechts auf **Als YAML bearbeiten**, füge den Code ein und ersetze die Platzhalter (`DEINE_E_PAPER_GERAETE_ID_HIER` und `sensor.DEIN_...`) durch deine eigenen Entitäten.
+
+```yaml
+alias: "E-Paper: Aquaristik / Hydroponik Dashboard"
+description: "Update alle 30 Min (Partial). Um 03:00 Uhr nachts 1x Full Refresh gegen Ghosting."
+mode: restart
+
+trigger:
+  - platform: time_pattern
+    minutes: "/30"
+
+action:
+  - action: open_epaper_link.drawcustom
+    target:
+      device_id: DEINE_E_PAPER_GERAETE_ID_HIER
+    data:
+      background: white
+      rotate: 0
+      dither: 0
+      ttl: 60
+      dry-run: false
+      
+      # Smart Refresh: Nachts um 03:00 Uhr 'full', ansonsten 'partial'
+      update_mode: >
+        {{ 'full' if now().hour == 3 and now().minute == 0 else 'partial' }}
+      
+      payload:
+        # === OPTISCHE TRENNLINIEN ===
+        - type: line
+          x_start: 0
+          y_start: 192
+          x_end: 640
+          y_end: 192
+          width: 2
+          color: black
+        - type: line
+          x_start: 320
+          y_start: 0
+          x_end: 320
+          y_end: 192
+          width: 2
+          color: black
+
+        # ==========================================
+        # === 1. pH-WERT (OBEN LINKS) ===
+        # ==========================================
+        - type: text
+          value: "pH-Wert"
+          font: "ppb.ttf"
+          x: 160
+          y: 10
+          anchor: mt
+          size: 25
+          color: black
+          
+        - type: text
+          value: "{{ ('%.2f' | format(states('sensor.DEIN_PH_SENSOR')|float(0))) | replace('.', ',') }}"
+          font: "ppb.ttf"
+          x: 160
+          y: 75
+          anchor: mm
+          size: 65
+          # Farb-Logik pH: Schwarz wenn im Normalbereich (5.2 bis 6.8), sonst Rot
+          color: >
+            {% set ph = states('sensor.DEIN_PH_SENSOR') | float(0) %}
+            {% if 5.2 <= ph <= 6.8 %} black
+            {% else %} red {% endif %}
+            
+        - type: plot
+          x_start: 40           
+          y_start: 120
+          x_end: 280            
+          y_end: 175            
+          duration: 86400
+          font: "ppb.ttf"
+          ylegend:
+            width: 35           
+            size: 11            
+            color: black
+          yaxis:
+            tick_every: 2
+            color: grey         
+          xlegend:
+            width: 20
+            size: 10
+            color: black
+          xaxis:
+            tick_every: 4
+            color: grey
+          data:
+            - entity: sensor.DEIN_PH_SENSOR
+              width: 2
+              color: >
+                {% set ph = states('sensor.DEIN_PH_SENSOR') | float(0) %}
+                {% if 5.2 <= ph <= 6.8 %} black
+                {% else %} red {% endif %}
+
+        # ==========================================
+        # === 2. EC-WERT (OBEN RECHTS) ===
+        # ==========================================
+        - type: text
+          value: "EC-Wert"
+          font: "ppb.ttf"
+          x: 480
+          y: 10
+          anchor: mt
+          size: 25
+          color: black
+          
+        - type: text
+          value: "{{ ('%.2f' | format(states('sensor.DEIN_EC_SENSOR')|float(0))) | replace('.', ',') }}"
+          font: "ppb.ttf"
+          x: 480
+          y: 75
+          anchor: mm
+          size: 65
+          # Farb-Logik EC: Schwarz wenn im Normalbereich (0.4 bis 2.2), sonst Rot
+          color: >
+            {% set ec = states('sensor.DEIN_EC_SENSOR') | float(0) %}
+            {% if 0.4 <= ec <= 2.2 %} black
+            {% else %} red {% endif %}
+            
+        - type: plot
+          x_start: 360          
+          y_start: 120
+          x_end: 600            
+          y_end: 175
+          duration: 86400
+          font: "ppb.ttf"
+          ylegend:
+            width: 35
+            size: 11
+            color: black
+          yaxis:
+            tick_every: 0.5
+            color: grey
+          xlegend:
+            width: 20
+            size: 10
+            color: black
+          xaxis:
+            tick_every: 4
+            color: grey
+          data:
+            - entity: sensor.DEIN_EC_SENSOR
+              width: 2
+              color: >
+                {% set ec = states('sensor.DEIN_EC_SENSOR') | float(0) %}
+                {% if 0.4 <= ec <= 2.2 %} black
+                {% else %} red {% endif %}
+
+        # ==========================================
+        # === 3. TEMPERATUR (UNTEN) ===
+        # ==========================================
+        - type: text
+          value: "Wassertemperatur"
+          font: "ppb.ttf"
+          x: 320
+          y: 205
+          anchor: mt
+          size: 25
+          color: black
+          
+        - type: text
+          value: "{{ ('%.1f' | format(states('sensor.DEIN_TEMPERATUR_SENSOR')|float(0))) | replace('.', ',') }} °C"
+          font: "ppb.ttf"
+          x: 320
+          y: 260
+          anchor: mm
+          size: 50
+          # Farb-Logik Temperatur: Schwarz wenn im Normalbereich (15 bis 31), sonst Rot
+          color: >
+            {% set t = states('sensor.DEIN_TEMPERATUR_SENSOR') | float(0) %}
+            {% if 15 <= t <= 31 %} black
+            {% else %} red {% endif %}
+            
+        - type: plot
+          x_start: 45           
+          y_start: 295          
+          x_end: 595
+          y_end: 365            
+          duration: 86400
+          font: "ppb.ttf"
+          ylegend:
+            width: 40
+            size: 12            
+            color: black
+          yaxis:
+            tick_every: 3
+            color: grey
+          xlegend:
+            width: 25
+            size: 12
+            color: black
+          xaxis:
+            tick_every: 4
+            color: grey
+          data:
+            - entity: sensor.DEIN_TEMPERATUR_SENSOR
+              width: 3
+              color: >
+                {% set t = states('sensor.DEIN_TEMPERATUR_SENSOR') | float(0) %}
+                {% if 15 <= t <= 31 %} black
+                {% else %} red {% endif %}
+```
