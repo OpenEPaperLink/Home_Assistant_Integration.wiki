@@ -25,7 +25,6 @@ Here are community-contributed automations/blueprints to use with HomeAssistant 
 ## 📈 Data Visualization
 
 - [[Home Assistant Sensor Display|7,4" homeassistant sensor display]] ![7.4"](https://img.shields.io/badge/7.4%22-800x480-blue?style=flat-square) - Comprehensive sensor data display
-- [Aquarium & Hydroponics Dashboard](https://github.com/OpenEPaperLink/Home_Assistant_Integration/wiki/Aquarium-&-Hydroponics-Dashboard-(7.4%22-BWR)-%E2%80%90-pH,-EC,-Temp-with-History-Plots) ![7.4"](https://img.shields.io/badge/7.4%22-640x384-blue?style=flat-square) - Monitoring for pH, EC, and Temp with history plots and smart refresh
 - [[Bar Graphs that trend over time]] ![1.54"](https://img.shields.io/badge/1.54%22-152x152-blue?style=flat-square) - Historical data visualization using helper variables
 
 ## 🏠 Smart Home
@@ -33,6 +32,7 @@ Here are community-contributed automations/blueprints to use with HomeAssistant 
 - [[Waste Collection|Waste Collection Blueprints]] ![2.9"](https://img.shields.io/badge/2.9%22-296x128-blue?style=flat-square) ![2.6"](https://img.shields.io/badge/2.6%22-296x152-blue?style=flat-square) - Garbage collection schedule display
 - [[Soil Sensor w  trending data|1.54" Soil Sensor w  trending data]] ![1.54"](https://img.shields.io/badge/1.54%22-152x152-blue?style=flat-square) - Plant monitoring with trending data
 - [[NAS Dashboard|2.9" NAS Dashboard]] ![2.9"](https://img.shields.io/badge/2.9%22-296x128-blue?style=flat-square) - Synology NAS system monitoring
+- [Aquarium & Hydroponics Dashboard](https://github.com/OpenEPaperLink/Home_Assistant_Integration/wiki/Aquarium-&-Hydroponics-Dashboard-(7.4%22-BWR)-%E2%80%90-pH,-EC,-Temp-with-History-Plots) ![7.4"](https://img.shields.io/badge/7.4%22-640x384-blue?style=flat-square) - Monitoring for pH, EC, and Temp with history plots and smart refresh
 
 ## 🚌 Transportation
 
