@@ -252,7 +252,7 @@ action:
 #### 🇩🇪 Deutsche Version (German)
 *Nutzt deutsche Beschriftungen und das Komma (,) als Dezimaltrennzeichen.*
 
-### 🔄 Update-Intervall & Refresh-Modi
+##### 🔄 Update-Intervall & Refresh-Modi
 
 Ein großes 7.4" 3-Farben-Display benötigt physikalisch einen **Full Refresh**, um die schweren roten Pigmente sauber zu bewegen (die Firmware des Chroma74 erzwingt dies automatisch). Um die Batterien (6x CR2450) zu schonen, nutzt diese Blaupause standardmäßig ein Intervall von **30 Minuten**.
 
